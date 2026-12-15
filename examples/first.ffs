@@ -1,0 +1,32 @@
+version_format lilypad 1
+object 1 0 Workspace Workspace
+Title = "New Place"
+object 2 0 Lighting Lighting
+Brightness = 1
+ClearColor = 55 75 92
+object 3 2 Darkness Darkness
+Enabled = false
+MinRadius = 2
+MaxRadius = 6
+Decay = 0
+Target = @4
+object 4 1 Camera Camera
+Position = 0 0 0
+Distance = 3200
+Pitch = 52
+Yaw = 0
+object 5 1 Folder Pickups
+object 6 1 Script Orbit
+source <<LUA
+local camera = workspace.Camera
+game.Tick:connect(function()
+    camera.Yaw = (camera.Yaw + 1) % 360
+end)
+LUA
+object 8 1 LevelGeometry Level Geometry
+[geometry]
+vertex -1024 0 -1024
+vertex 1024 0 -1024
+vertex -1024 0 1024
+vertex 1024 0 1024
+polygon G4 0 - 0 0 0 3d7160 1 0 0 5dac80 2 0 0 81be87 3 0 0 568f68

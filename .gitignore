@@ -1,0 +1,39 @@
+/build/
+/out/
+/.vs/
+*.user
+*.pyc
+__pycache__/
+
+# Local disc inputs and extracted game data, wherever the installer writes them.
+*.mwd
+*.mwi
+*.str
+*.exe
+SLUS_005.06
+*.bin
+*.cue
+*.iso
+*.chd
+*.vlo
+*.mof
+*.wad
+*.fmd
+*.anim
+*.wav
+original/
+vram/
+models/
+sounds/
+maps/
+project.json
+.lilypad-*/
+
+# Keep the blank example and the import template, never installed levels.
+*.ffs
+!/examples/first.ffs
+!/examples/lily.ffs
+
+# Only the attributed Studio icons belong in this source distribution.
+*.png
+!/studio/silk/*.png

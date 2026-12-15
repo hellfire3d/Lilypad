@@ -1,0 +1,869 @@
+version_format lilypad 1
+object 1 0 Workspace Workspace
+Title = "$TITLE"
+VBlankPhase = 0
+object 500 1 Folder SoundGroups
+object 501 500 SoundGroup Frogger
+FirstVoice = 0
+LastVoice = 4
+object 502 500 SoundGroup Entity
+FirstVoice = 5
+LastVoice = 21
+object 503 500 SoundGroup Music
+FirstVoice = 24
+LastVoice = 24
+object 344 1 Script Random
+Enabled = true
+source <<LUA
+$Random
+LUA
+object 90000000 344 IntValue InitialSeed
+Value = 604241921
+object 90000001 344 BoolValue ContinueStream
+Value = true
+object 346 1 Script Loading
+Enabled = true
+source <<LUA
+-- gamesys.C plays the generic drum loop until LevelStart returns.
+script.Drum:Play()
+game.Respawned:connect(function(_, reason)
+    if reason == "Start" then
+        script.Drum:Stop()
+    end
+end)
+LUA
+$DRUM
+object 2 0 Lighting Lighting
+Brightness = 1
+Ambient = $AMBIENT
+LightColor = $PARALLEL
+LightDirection = $DIRECTION
+ClearColor = 0 0 0
+object 3 2 Darkness Darkness
+Enabled = $CAVE
+MaxRadius = $MAX_RADIUS
+MinRadius = $MIN_RADIUS
+Decay = $DECAY
+Target = @12
+object 4 1 Camera Camera
+Position = $SPAWN
+DefaultSource = $SOURCE
+DefaultTarget = $TARGET
+Distance = $DISTANCE
+Pitch = $PITCH
+Yaw = 0
+object 5 1 Folder Pickups
+$PICKUPS
+object 8 1 LevelGeometry Level Geometry
+$GRID
+object 11 1 SpawnLocation SpawnLocation
+FollowGround = true
+Position = $SPAWN
+Yaw = $YAW
+object 249 11 Camera Opening
+Heading = 0
+$OPENING_CAMERA
+object 251 11 Camera Checkpoint
+Heading = 0
+$CHECKPOINT_CAMERA
+object 12 1 MeshEntity Frog
+Model = "gen/frog.fmd"
+Tint = 128 128 128
+OverrideAmbient = false
+Ambient = 128 128 128
+Position = $SPAWN
+Yaw = $YAW
+Scale = 1
+Visible = true
+Animation = "Pant"
+InterpolateAnimation = false
+Looped = true
+Playing = true
+Collision = "None"
+object 92 12 ModelParts Parts
+$PARTS
+$CONTACTS
+$PLAYER_RING
+object 13 0 Players Players
+object 14 13 Player Player1
+Character = @12
+object 30 1 Folder Entities
+object 31 1 Folder Checkpoints
+$PATHS
+object 320 1 Script MapGroups
+Enabled = true
+source <<LUA
+$MapGroups
+LUA
+object 90000002 320 Vector3Value Origin
+Value = $GROUP_ORIGIN
+object 90000003 320 IntValue Columns
+Value = $GROUP_COLUMNS
+object 90000004 320 IntValue Rows
+Value = $GROUP_ROWS
+object 90000005 320 IntValue Width
+Value = $GROUP_WIDTH
+object 90000006 320 IntValue Depth
+Value = $GROUP_DEPTH
+object 343 320 Script MapView
+Enabled = true
+source <<LUA
+$MapView
+LUA
+object 90000007 343 IntValue HalfWidth
+Value = 160
+object 90000008 343 IntValue HalfHeight
+Value = 120
+object 90000009 343 IntValue Perspective
+Value = 256
+object 90000010 343 IntValue Border
+Value = 768
+object 90000011 343 IntValue MaxGroups
+Value = 128
+object 345 1 Script LiveEntities
+Enabled = true
+source <<LUA
+$LiveEntities
+LUA
+$DIVE_RIPPLES
+$ENTITIES
+$ZONES
+$DEMO
+object 20 1 Script GameRules
+Enabled = true
+source <<LUA
+$GameRules
+LUA
+object 360 20 ObjectValue Goals
+Value = @31
+object 361 20 IntValue Seconds
+Value = $SECONDS
+object 362 20 IntValue StartingLives
+Value = 3
+object 363 20 IntValue MaxLives
+Value = 10
+object 364 20 IntValue LifeAwardScore
+Value = 10000
+object 365 20 IntValue CheckpointPoints
+Value = 500
+object 366 20 IntValue ScorePenalty
+Value = 500
+object 367 20 IntValue DeathTicks
+Value = 70
+object 368 20 IntValue TimeoutTicks
+Value = 60
+object 340 20 Script Campaign
+Enabled = true
+source <<LUA
+$Campaign
+LUA
+object 90000012 340 StringValue Theme
+Value = "$THEME"
+object 90000013 340 StringValue LevelKey
+Value = "$LEVEL_KEY"
+object 90000014 340 FileNameValue RevisitLevel
+Value = "$RETURN_LEVEL"
+object 191 1 Script CaveLight
+Enabled = true
+source <<LUA
+$CaveLight
+LUA
+object 90000015 191 ObjectValue Target
+Value = @3
+object 90000016 191 IntValue GlowWorm
+Value = 5
+object 90000017 191 IntValue FireFly
+Value = 16
+object 22 1 Script FrogMovement
+Enabled = true
+source <<LUA
+$FrogMovement
+LUA
+object 90000018 22 IntValue DeathHeight
+Value = 256
+object 90000019 22 NumberValue FlopMomentum
+Value = $FLOP_MOMENTUM
+object 322 22 Script Jump
+Enabled = true
+source <<LUA
+$Jump
+LUA
+object 470 322 Folder Timing
+object 471 470 IntValue HopTicks
+Value = 6
+object 472 470 IntValue QuickHopTicks
+Value = 3
+object 473 470 IntValue SuperTicks
+Value = 15
+object 474 470 IntValue RollThreshold
+Value = 3
+object 475 322 Folder Terrain
+object 476 475 IntValue HopHeight
+Value = 200
+object 477 475 IntValue ExtendedHeight
+Value = 255
+object 478 475 IntValue SuperHeight
+Value = 448
+object 479 475 IntValue StepDown
+Value = 256
+object 480 322 Folder Bounce
+object 481 480 IntValue BounceTiles
+Value = 2
+object 482 480 IntValue BounceTicks
+Value = 15
+object 483 480 IntValue WallTicks
+Value = 6
+object 484 322 Folder Points
+object 485 484 IntValue Hop
+Value = 5
+object 486 484 IntValue SuperJump
+Value = 10
+object 487 484 IntValue SuperHop
+Value = 50
+object 488 484 IntValue AutoHop
+Value = 0
+object 489 484 IntValue Roll
+Value = 50
+object 323 22 Script GridSlide
+Enabled = true
+source <<LUA
+$GridSlide
+LUA
+object 90000020 323 IntValue FlatTicks
+Value = 10
+object 90000021 323 IntValue MinSlope
+Value = 256
+object 90000022 323 IntValue LookAhead
+Value = 25
+object 90000023 323 IntValue ProbeHeight
+Value = 448
+object 90000024 323 IntValue StepUp
+Value = 496
+object 90000025 323 IntValue StepDown
+Value = 256
+$SLIDE_AUDIO
+object 324 22 Script FreeSlide
+Enabled = true
+source <<LUA
+$FreeSlide
+LUA
+object 90000026 324 Vector3Value GridSize
+Value = $SLIDE_GRID
+object 90000027 324 IntValue Steering
+Value = 15
+object 90000028 324 IntValue Thrust
+Value = 10
+object 90000029 324 IntValue Brake
+Value = 15
+object 90000030 324 IntValue MaxSpeed
+Value = 80
+object 90000031 324 IntValue MaxSlope
+Value = 3500
+object 90000032 324 IntValue MaxRise
+Value = 512
+object 90000033 324 IntValue DeathHeight
+Value = 196
+object 325 22 Script SlideSpray
+Enabled = true
+source <<LUA
+$SlideSpray
+LUA
+object 90000034 325 FileNameValue Image
+Value = "$SLIDE_SMOKE"
+object 90000035 325 IntValue Capacity
+Value = 50
+object 90000036 325 IntValue Lifetime
+Value = 12
+object 90000037 325 NumberValue Scale
+Value = 1.5
+object 90000038 325 IntValue Gravity
+Value = -1
+object 90000039 325 IntValue DepthOffset
+Value = -16
+object 321 22 Script FormCollision
+Enabled = true
+source <<LUA
+$FormCollision
+LUA
+object 136 22 Script FallImpact
+Enabled = true
+source <<LUA
+$FallImpact
+LUA
+object 90000040 136 IntValue SafeFallHeight
+Value = 512
+object 90000041 136 IntValue StunFallHeight
+Value = 1024
+object 90000042 136 IntValue StunTicks
+Value = 45
+object 90000043 136 IntValue ShakeAmplitude
+Value = 128
+object 90000044 136 IntValue ShakeFrequency
+Value = 20480
+object 26 22 Script PlatformMotion
+Enabled = true
+source <<LUA
+$PlatformMotion
+LUA
+object 90000045 26 IntValue CenterSpeed
+Value = 15
+object 90000046 26 IntValue StruggleDistance
+Value = 96
+object 27 22 Script CliffRoll
+Enabled = true
+source <<LUA
+$CliffRoll
+LUA
+object 90000047 27 IntValue RollTicks
+Value = 20
+object 29 12 Script Croak
+Enabled = true
+source <<LUA
+$Croak
+LUA
+object 90000048 29 StringValue Key
+Value = "C"
+object 90000049 29 ObjectValue Sac
+Value = @$SAC
+object 90000050 29 IntValue InflateTicks
+Value = 6
+object 90000051 29 IntValue HoldTicks
+Value = 4
+object 90000052 29 IntValue DeflateTicks
+Value = 6
+object 90000053 29 NumberValue MinScale
+Value = 0.125
+object 90000054 29 NumberValue PeakScale
+Value = 0.75
+object 90000055 29 IntValue EchoRange
+Value = 4096
+object 21 1 Script PlayerController
+Enabled = true
+source <<LUA
+$PlayerController
+LUA
+object 90000056 21 ObjectValue Spawn
+Value = @11
+object 90000057 21 BoolValue IntroEnabled
+Value = $INTRO_ENABLED
+object 90000058 21 IntValue StartTicks
+Value = 120
+object 90000059 21 IntValue RespawnTicks
+Value = 30
+object 180 12 Script PowerUps
+Enabled = true
+source <<LUA
+$PowerUps
+LUA
+object 490 180 IntValue AutoHopTicks
+Value = 300
+object 491 180 IntValue QuickJumpTicks
+Value = 240
+object 492 180 IntValue SuperTongueTicks
+Value = 450
+object 192 12 Script TimeFlies
+Enabled = true
+source <<LUA
+$TimeFlies
+LUA
+object 90000060 192 IntValue SmallSeconds
+Value = 2
+object 90000061 192 IntValue MediumSeconds
+Value = 5
+object 90000062 192 IntValue LargeSeconds
+Value = 10
+object 90000063 192 IntValue MaxSeconds
+Value = 75
+object 90000064 192 IntValue RampStep
+Value = 3276
+object 90000065 192 IntValue RampLimit
+Value = 65536
+object 348 345 Script UpdateObjects
+Enabled = true
+source <<LUA
+-- gamesys.C runs MRUpdateObjects after movement and before frog animation.
+game.Tick:connect(function(tick)
+    script.Parent:UpdateObjects(tick)
+end)
+LUA
+object 28 12 Script FrogAnimator
+Enabled = true
+source <<LUA
+$FrogAnimator
+LUA
+$ANIMATOR_SETTINGS
+object 250 4 Script CameraRotation
+Enabled = true
+source <<LUA
+$CameraRotation
+LUA
+object 23 1 Script CameraController
+Enabled = true
+source <<LUA
+$CameraController
+LUA
+object 510 23 ObjectValue OpeningCamera
+Value = @249
+object 511 23 ObjectValue CheckpointCamera
+Value = @251
+object 512 23 Folder Timing
+object 513 512 IntValue SweepTicks
+Value = 30
+object 514 512 IntValue ZoneTicks
+Value = 30
+object 515 512 IntValue TurnTicks
+Value = 8
+object 516 512 IntValue CheckpointTicks
+Value = 45
+object 517 23 Folder Follow
+object 518 517 IntValue VerticalStep
+Value = 24
+object 519 517 IntValue SnapDistance
+Value = 5
+object 135 4 Script CameraShake
+Enabled = true
+source <<LUA
+$CameraShake
+LUA
+object 70 12 Script Shadow
+Enabled = true
+source <<LUA
+$Shadow
+LUA
+object 90000066 70 Vector3Value Tint
+Value = 48 48 48
+object 90000067 70 IntValue HalfWidth
+Value = 96
+object 90000068 70 IntValue DepthOffset
+Value = -4
+object 90000069 70 ObjectValue RestFrame
+Value = @71
+object 90000070 70 ObjectValue TakeoffFrame
+Value = @72
+object 90000071 70 ObjectValue RiseFrame
+Value = @73
+object 90000072 70 ObjectValue PeakFrame
+Value = @74
+object 71 70 ShadowFrame Rest
+Image = "$REST_IMAGE"
+Front = 112
+Back = -96
+object 72 70 ShadowFrame Takeoff
+Image = "$TAKEOFF_IMAGE"
+Front = 144
+Back = -96
+object 73 70 ShadowFrame Rise
+Image = "$RISE_IMAGE"
+Front = 176
+Back = -128
+object 74 70 ShadowFrame Peak
+Image = "$RISE_IMAGE"
+Front = 208
+Back = -176
+object 75 12 Script JumpTrail
+Enabled = true
+source <<LUA
+$JumpTrail
+LUA
+object 90000073 75 Vector3Value Left
+Value = -64 -16 -32
+object 90000074 75 Vector3Value Right
+Value = 64 -16 -32
+object 90000075 75 IntValue Sections
+Value = 6
+object 90000076 75 IntValue HopTicks
+Value = 16
+object 90000077 75 IntValue SuperTicks
+Value = 26
+object 90000078 75 IntValue StartBrightness
+Value = 32
+object 90000079 75 IntValue MaxBrightness
+Value = 96
+object 90000080 75 IntValue FadeTicks
+Value = 12
+object 90000081 75 IntValue RiseStep
+Value = 8
+object 90000082 75 IntValue FadeStep
+Value = 8
+object 90000083 75 IntValue SectionFade
+Value = 16
+object 25 12 Script Sight
+Enabled = true
+source <<LUA
+$Sight
+LUA
+object 90000084 25 IntValue Allowance
+Value = 200
+object 24 12 Script Tongue
+Enabled = true
+source <<LUA
+$Tongue
+LUA
+object 90000085 24 StringValue Key
+Value = "X"
+object 90000086 24 IntValue Range
+Value = 640
+object 90000087 24 IntValue SuperRange
+Value = 1152
+object 90000088 24 IntValue GrabTicks
+Value = 4
+object 90000089 24 NumberValue SwallowScale
+Value = 1.25
+object 90000090 24 IntValue GrowTicks
+Value = 4
+object 90000091 24 IntValue ShrinkTicks
+Value = 4
+object 90000092 24 IntValue Sections
+Value = 8
+object 90000093 24 IntValue HalfWidth
+Value = 16
+object 90000094 24 Vector3Value Origin
+Value = 0 -32 48
+object 90000095 24 Vector3Value Eye
+Value = 8 -80 48
+object 90000096 24 FileNameValue Tip
+Value = "$TIP"
+object 90000097 24 IntValue TipSize
+Value = 4096
+object 90000098 24 IntValue DepthOffset
+Value = 16
+object 137 12 Script WaterLighting
+Enabled = true
+source <<LUA
+$WaterLighting
+LUA
+object 90000099 137 BoolValue Swamp
+Value = $SWAMP
+object 90000100 137 Vector3Value Ambient
+Value = 32 64 64
+object 140 12 Script Splash
+Enabled = true
+source <<LUA
+$Splash
+LUA
+object 90000101 140 FileNameValue Image
+Value = "$RIPPLE"
+object 90000102 140 IntValue DelayTicks
+Value = 4
+object 90000103 140 IntValue FrameTicks
+Value = 2
+object 90000104 140 IntValue HalfWidth
+Value = 128
+object 90000105 140 IntValue DepthOffset
+Value = -16
+object 90000106 140 BoolValue DrawBehind
+Value = true
+object 141 12 Script Bubbles
+Enabled = true
+source <<LUA
+$Bubbles
+LUA
+object 90000107 141 FileNameValue Image
+Value = "$BUBBLE"
+object 90000108 141 IntValue Capacity
+Value = 20
+object 90000109 141 IntValue Duration
+Value = 90
+object 90000110 141 IntValue Lifetime
+Value = 12
+object 90000111 141 NumberValue Scale
+Value = 0.5
+object 90000112 141 IntValue DepthOffset
+Value = -16
+object 39 0 StarterGui StarterGui
+object 40 39 ScreenGui HUD
+ReferenceSize = 460 300
+Enabled = true
+object 41 40 Frame ScorePanel
+Position = 1 -11 0 11
+AnchorPoint = 1 0
+Size = 0 74 0 26
+Color = 64 64 64
+BlendMode = "Subtract"
+Opacity = 1
+object 42 41 TextLabel Player
+BlendMode = "Normal"
+Position = 0 5 0 5
+Size = 0 64 0 8
+Image = "fixe/img480.png"
+Text = "1 UP"
+TextXAlignment = "Right"
+object 43 41 TextLabel Score
+BlendMode = "Normal"
+Position = 0 5 0 13
+Size = 0 64 0 8
+Image = "fixe/img480.png"
+Text = "0"
+TextXAlignment = "Right"
+object 44 40 Frame Timer
+Position = 0.5 0 1 -28
+AnchorPoint = 0.5 1
+Size = 0 120 0 8
+Opacity = 0
+BlendMode = "Normal"
+object 45 44 Frame Fill
+BlendMode = "Normal"
+Position = 0 1 0 1
+Size = 0 94 0 6
+Color = 224 32 32
+EndColor = 71 185 32
+object 50 44 Frame Shade
+Position = 0 0 0 0
+Size = 1 0 1 0
+Color = 64 64 64
+BlendMode = "Subtract"
+Opacity = 1
+object 46 44 ImageLabel Tens
+BlendMode = "Add"
+Position = 0.5 -32 0 -34
+Size = 0 32 0 32
+Image = "fixe/img100.png"
+Visible = false
+object 47 44 ImageLabel Units
+BlendMode = "Add"
+Position = 0.5 0 0 -34
+Size = 0 32 0 32
+Image = "fixe/img108.png"
+Visible = false
+$HUD
+object 181 40 Frame Help
+Position = 0.5 4 1 -44
+AnchorPoint = 0.5 0
+Size = 0 160 0 24
+Opacity = 0
+Visible = true
+$HELP_LABELS
+$BONUS_PANEL
+object 142 40 ImageLabel Timeout
+Position = 0.5 0 0.5 0
+AnchorPoint = 0.5 0.5
+Size = 0 83 0 14
+Image = "$TIMEOUT"
+BlendMode = "Add"
+Visible = false
+object 49 1 Script UpdateHUD
+Enabled = true
+source <<LUA
+$UpdateHUD
+LUA
+object 90000113 49 ObjectValue Target
+Value = @40
+object 90000114 49 IntValue BarSeconds
+Value = 75
+object 90000115 49 IntValue WarningSeconds
+Value = 10
+object 90000116 49 IntValue TimeoutCueTicks
+Value = 55
+object 90000117 49 IntValue MessageTicks
+Value = 20
+object 90000118 49 FileNameValue Digit0
+Value = "$DIGIT0"
+object 90000119 49 FileNameValue Digit1
+Value = "$DIGIT1"
+object 90000120 49 FileNameValue Digit2
+Value = "$DIGIT2"
+object 90000121 49 FileNameValue Digit3
+Value = "$DIGIT3"
+object 90000122 49 FileNameValue Digit4
+Value = "$DIGIT4"
+object 90000123 49 FileNameValue Digit5
+Value = "$DIGIT5"
+object 90000124 49 FileNameValue Digit6
+Value = "$DIGIT6"
+object 90000125 49 FileNameValue Digit7
+Value = "$DIGIT7"
+object 90000126 49 FileNameValue Digit8
+Value = "$DIGIT8"
+object 90000127 49 FileNameValue Digit9
+Value = "$DIGIT9"
+$START_PANEL
+object 230 1 Script LevelStart
+Enabled = true
+source <<LUA
+$LevelStart
+LUA
+object 90000128 230 ObjectValue Target
+Value = @231
+object 90000129 230 ObjectValue Digits
+Value = @49
+object 90000130 230 IntValue GatherTicks
+Value = 30
+object 90000131 230 IntValue ScatterTicks
+Value = 20
+object 90000132 230 Vector3Value ScatterStep
+Value = 0 2 0
+object 90000133 230 IntValue CountFrom
+Value = 6
+object 182 1 Script DisplayHelp
+Enabled = true
+source <<LUA
+$DisplayHelp
+LUA
+object 90000134 182 ObjectValue Target
+Value = @181
+object 90000135 182 IntValue FadeTicks
+Value = 16
+object 90000136 182 IntValue HoldTicks
+Value = 24
+object 160 1 Script RescueBonus
+Enabled = true
+source <<LUA
+$RescueBonus
+LUA
+object 90000137 160 ObjectValue Target
+Value = @40
+object 90000138 160 IntValue PointsPerSecond
+Value = 100
+object 90000139 160 IntValue TravelTicks
+Value = 30
+object 90000140 160 StringValue SkipKey
+Value = "Space"
+object 90000141 160 StringValue ConfirmKey
+Value = "Return"
+object 90000142 160 FileNameValue Digit0
+Value = "$BONUS_DIGIT0"
+object 90000143 160 FileNameValue Digit1
+Value = "$BONUS_DIGIT1"
+object 90000144 160 FileNameValue Digit2
+Value = "$BONUS_DIGIT2"
+object 90000145 160 FileNameValue Digit3
+Value = "$BONUS_DIGIT3"
+object 90000146 160 FileNameValue Digit4
+Value = "$BONUS_DIGIT4"
+object 90000147 160 FileNameValue Digit5
+Value = "$BONUS_DIGIT5"
+object 90000148 160 FileNameValue Digit6
+Value = "$BONUS_DIGIT6"
+object 90000149 160 FileNameValue Digit7
+Value = "$BONUS_DIGIT7"
+object 90000150 160 FileNameValue Digit8
+Value = "$BONUS_DIGIT8"
+object 90000151 160 FileNameValue Digit9
+Value = "$BONUS_DIGIT9"
+object 260 1 Script LevelComplete
+Enabled = true
+source <<LUA
+$LevelComplete
+LUA
+object 90000152 260 ObjectValue Target
+Value = @261
+object 90000153 260 ObjectValue GameplayGui
+Value = @40
+object 90000154 260 StringValue ConfirmKey
+Value = "Return"
+object 90000155 260 IntValue ConfirmDelay
+Value = 62
+object 90000156 260 FileNameValue NextLevel
+Value = "$NEXT_LEVEL"
+object 90000157 260 BoolValue ZoneEnd
+Value = $ZONE_END
+object 90000158 260 IntValue BlinkTicks
+Value = 16
+object 90000159 260 FileNameValue Digit0
+Value = "$BONUS_DIGIT0"
+object 90000160 260 FileNameValue Digit1
+Value = "$BONUS_DIGIT1"
+object 90000161 260 FileNameValue Digit2
+Value = "$BONUS_DIGIT2"
+object 90000162 260 FileNameValue Digit3
+Value = "$BONUS_DIGIT3"
+object 90000163 260 FileNameValue Digit4
+Value = "$BONUS_DIGIT4"
+object 90000164 260 FileNameValue Digit5
+Value = "$BONUS_DIGIT5"
+object 90000165 260 FileNameValue Digit6
+Value = "$BONUS_DIGIT6"
+object 90000166 260 FileNameValue Digit7
+Value = "$BONUS_DIGIT7"
+object 90000167 260 FileNameValue Digit8
+Value = "$BONUS_DIGIT8"
+object 90000168 260 FileNameValue Digit9
+Value = "$BONUS_DIGIT9"
+$FANFARE
+object 261 39 ScreenGui Results
+ReferenceSize = 460 300
+Enabled = false
+$RESULTS_PANEL
+$SOUNDS
+object 210 1 Script Ambience
+Enabled = true
+source <<LUA
+$Ambience
+LUA
+object 90000169 210 ObjectValue Listener
+Value = @12
+$AMBIENCE
+object 76 1 Script ScoreSprites
+Enabled = true
+source <<LUA
+$ScoreSprites
+LUA
+object 90000170 76 ObjectValue Target
+Value = @40
+object 90000171 76 ObjectValue Templates
+Value = @77
+object 90000172 76 IntValue Lifetime
+Value = 45
+object 90000173 76 NumberValue RiseSpeed
+Value = 0.5
+object 77 39 ScreenGui ScoreImages
+ReferenceSize = 460 300
+Enabled = false
+$REWARDS
+object 330 1 Script GameOver
+Enabled = true
+source <<LUA
+$GameOver
+LUA
+object 90000174 330 ObjectValue Target
+Value = @331
+object 90000175 330 IntValue PreDelay
+Value = 60
+object 90000176 330 IntValue Duration
+Value = 105
+object 90000177 330 IntValue FadeTicks
+Value = 30
+object 90000178 330 IntValue SkipDelay
+Value = 15
+object 90000179 330 FileNameValue NextLevel
+Value = ""
+$GAME_OVER_SKIP
+object 334 330 Sound Track
+SoundGroup = @503
+Enabled = true
+Looped = false
+File = "$GAME_OVER_TRACK"
+Pitch = 0
+Volume = $GAME_OVER_GAIN
+object 331 39 ScreenGui GameOver
+ReferenceSize = 460 300
+Enabled = false
+object 332 331 Frame Fade
+Position = 0 0 0 0
+Size = 1 0 1 0
+BlendMode = "Subtract"
+Color = 0 0 0
+Visible = true
+object 48 331 ImageButton Title
+BlendMode = "Add"
+Position = 0.5 0 0.5 0
+AnchorPoint = 0.5 0.5
+Size = 0 197 0 28
+Color = 0 0 0
+Visible = true
+Key = "Return"
+Image = "$GAME_OVER_IMAGE"
+object 150 1 Script Music
+Enabled = true
+source <<LUA
+$Music
+LUA
+object 152 150 NumberValue DampedGain
+Value = $DAMPED_GAIN
+object 151 150 Sound Track
+SoundGroup = @503
+Enabled = true
+File = "$TRACK"
+Looped = true
+Volume = $MUSIC_GAIN
+Pitch = 0

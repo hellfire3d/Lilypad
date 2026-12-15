@@ -1,0 +1,7 @@
+Silk icons by Mark James
+http://www.famfamfam.com/lab/icons/silk/
+Creative Commons Attribution 2.5
+https://creativecommons.org/licenses/by/2.5/
+
+Selected PNGs are unchanged from the author's repository.
+https://github.com/markjames/famfamfam-silk-icons/tree/ae40eb194a6e4e86ad64d677611868c3d22d3c2a
